@@ -460,6 +460,7 @@ bash ldio/build-ldio-image.sh                       # ldio-local:dev from ../Lin
 npm run simulate-feed -- --fixtures fixtures/adres-events.json   # or: -- --proxy adressen; add --host 0.0.0.0 on WSL
 docker compose -f ldio/docker-compose.yml up -d     # Postgres, LDES Server, ldes-init (event stream + view), LDIO
 docker compose -f ldio/docker-compose.yml logs -f ldio
+npx ldes-client --follow http://localhost:8080/adresversies   # localhost, not 127.0.0.1: the IRIs in the stream use that host name
 node ldio/compare.js                                # members vs test/golden/adres-events.nt
 docker compose -f ldio/docker-compose.yml down -v
 ```
@@ -478,6 +479,8 @@ docker compose -f ldio/docker-compose.yml down -v
   `npx ldes-client http://localhost:8080/adresversies` gives every version (LDES 1.0, members by CBD). With
   `http://127.0.0.1:8080` the client finds no `tree:view`, because the IRIs in the stream name `localhost`. On
   10/12/2026 ldes-client 0.6.2 read the 31 versions of `staging-adres-200357-history.json`, equal to the golden members.
+  On 15/12/2026, with `--follow`, it also emitted a version that LDIO published while the client was running. With
+  `http://127.0.0.1:8080/...` (stream or view) it stops with "No applicable tree:view found".
 - `ldes-init` (the same `ldio/init-ldes-server.sh`, also usable by hand) creates the event stream before LDIO starts,
   so the first versions are not refused with a 404. (`Ldio:ChangeEventVersionCreator` saves an object's state only
   after the output accepted the version, so a refused version is retried when the page is read again.)
