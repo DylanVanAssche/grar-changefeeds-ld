@@ -23,8 +23,8 @@ mkdir -p "$build"
 # rsync --delete only ever writes inside $build.
 rsync -a --delete --exclude .git/ --exclude target/ --exclude node_modules/ "$ldi/" "$build/"
 
-docker run --rm -v "$build":/src -v "$HOME/.m2":/root/.m2 -w /src maven:3.9-eclipse-temurin-21 \
+sudo docker run --rm -v "$build":/src -v "$HOME/.m2":/root/.m2 -w /src maven:3.9-eclipse-temurin-21 \
   mvn -B -q -DskipTests package
 
-docker build -f "$build/.github/ldio.Dockerfile" -t ldio-local:dev "$build"
-docker images ldio-local:dev
+sudo docker build -f "$build/.github/ldio.Dockerfile" -t ldio-local:dev "$build"
+sudo docker images ldio-local:dev

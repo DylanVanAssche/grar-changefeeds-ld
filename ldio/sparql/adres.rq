@@ -24,8 +24,7 @@ CONSTRUCT {
      as:formerType ?formerType ;
      as:deleted ?deleted ;
      dcterms:isVersionOf ?object ;
-     prov:generatedAtTime ?time ;
-     prov:wasRevisionOf ?revisionOf ;
+     dcterms:created ?time ;
      generiek:versieIdentificator ?versieId ;
      generiek:lokaleIdentificator ?objectId ;
      generiek:naamruimte ?naamruimte ;
@@ -55,9 +54,10 @@ WHERE {
     # The MAPPING of src/address-versions/mapping.js, attributes on the address.
     VALUES (?attribute ?addressPredicate ?kind) {
       (cf:huisnummer         adres:huisnummer                  "string")
-      (cf:busnummer          adres:Adresvoorstelling.busnummer "string")
+      (cf:busnummer          adres:busnummer                   "string")
       (cf:status             adres:Adres.status                "iri")
       (cf:heeftStraatnaam    adres:heeftStraatnaam             "iri")
+      (cf:heeftGemeentenaam  adres:heeftGemeentenaam           "iri")
       (cf:heeftPostinfo      adres:heeftPostinfo               "iri")
       (cf:officieelToegekend adres:officieelToegekend          "boolean")
     }
