@@ -27,3 +27,5 @@ post() {
 
 post /admin/api/v1/eventstreams "$here/eventstream/adresversies.ttl"
 post /admin/api/v1/eventstreams/adresversies/views "$here/eventstream/adresversies-view.ttl"
+post /admin/api/v1/eventstreams "$here/eventstream/events.ttl"
+post /admin/api/v1/eventstreams/events/views "$here/eventstream/events-view.ttl"
