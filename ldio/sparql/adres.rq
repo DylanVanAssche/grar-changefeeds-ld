@@ -24,8 +24,7 @@ CONSTRUCT {
      as:formerType ?formerType ;
      as:deleted ?deleted ;
      dcterms:isVersionOf ?object ;
-     prov:generatedAtTime ?time ;
-     prov:wasRevisionOf ?revisionOf ;
+     dcterms:created ?time ;
      generiek:versieIdentificator ?versieId ;
      generiek:lokaleIdentificator ?objectId ;
      generiek:naamruimte ?naamruimte ;

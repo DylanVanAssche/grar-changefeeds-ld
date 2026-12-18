@@ -3,7 +3,6 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix sh:      <http://www.w3.org/ns/shacl#> .
 @prefix server:  <http://localhost:8080/> .
-@prefix ce:      <https://w3id.org/cloudevents#> .
 @prefix adres-events:  <http://localhost:8080/adres-events/> .
 
 server:adres-events a ldes:EventStream ;

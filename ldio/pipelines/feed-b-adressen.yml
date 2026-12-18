@@ -44,5 +44,5 @@ transformers:
 outputs:
   - name: Ldio:HttpOut
     config:
-      endpoint: http://ldes-server:8080/adresversies
+      endpoint: http://ldes-server:8080/adres-versions
       continueOnFail: false

@@ -38,3 +38,7 @@ post /admin/api/v1/eventstreams "$here/eventstream/straatnaam-events.ttl"
 post /admin/api/v1/eventstreams/straatnaam-events/views "$here/eventstream/straatnaam-events-view.ttl"
 post /admin/api/v1/eventstreams "$here/eventstream/postinfo-events.ttl"
 post /admin/api/v1/eventstreams/postinfo-events/views "$here/eventstream/postinfo-events-view.ttl"
+
+# Feed A: Versioned object streams as an LDES
+post /admin/api/v1/eventstreams "$here/eventstream/adres-versions.ttl"
+post /admin/api/v1/eventstreams/adres-versions/views "$here/eventstream/adres-versions-view.ttl"
