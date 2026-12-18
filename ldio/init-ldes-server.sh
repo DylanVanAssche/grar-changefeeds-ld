@@ -25,7 +25,16 @@ post() {
   esac
 }
 
-post /admin/api/v1/eventstreams "$here/eventstream/adresversies.ttl"
-post /admin/api/v1/eventstreams/adresversies/views "$here/eventstream/adresversies-view.ttl"
-post /admin/api/v1/eventstreams "$here/eventstream/events.ttl"
-post /admin/api/v1/eventstreams/events/views "$here/eventstream/events-view.ttl"
+# Feed A: CloudEvent streams as an LDES
+post /admin/api/v1/eventstreams "$here/eventstream/adres-events.ttl"
+post /admin/api/v1/eventstreams/adres-events/views "$here/eventstream/adres-events-view.ttl"
+post /admin/api/v1/eventstreams "$here/eventstream/gebouw-events.ttl"
+post /admin/api/v1/eventstreams/gebouw-events/views "$here/eventstream/gebouw-events-view.ttl"
+post /admin/api/v1/eventstreams "$here/eventstream/gebouweenheid-events.ttl"
+post /admin/api/v1/eventstreams/gebouweenheid-events/views "$here/eventstream/gebouweenheid-events-view.ttl"
+post /admin/api/v1/eventstreams "$here/eventstream/gemeente-events.ttl"
+post /admin/api/v1/eventstreams/gemeente-events/views "$here/eventstream/gemeente-events-view.ttl"
+post /admin/api/v1/eventstreams "$here/eventstream/straatnaam-events.ttl"
+post /admin/api/v1/eventstreams/straatnaam-events/views "$here/eventstream/straatnaam-events-view.ttl"
+post /admin/api/v1/eventstreams "$here/eventstream/postinfo-events.ttl"
+post /admin/api/v1/eventstreams/postinfo-events/views "$here/eventstream/postinfo-events-view.ttl"

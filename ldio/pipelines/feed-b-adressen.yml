@@ -6,7 +6,7 @@ description: "GRAR address change feed to OSLO address versions in an LDES Serve
 input:
   name: Ldio:CloudEventsHttpIn
   config:
-    url: http://host.docker.internal:8090/adressen
+    url: https://api.basisregisters.staging-vlaanderen.be/v3/feeds/wijzigingen/adressen?apikey=0daee9b5-254a-4f33-a696-c42338d2a9d2
     # The envelope context is set here instead of taken from a Link header: the CloudEvents context PURI on w3id.org
     # is not available (yet), so the feed carries no usable Link header. This file maps `data` as @json.
     envelope-context: /ldio/contexts/envelope.jsonld

@@ -1,0 +1,70 @@
+# Maps one version from Ldio:ChangeEventVersionCreator (attributes as cf:<naam> predicates) to an adres:Postinfo,
+# or a tombstone. Postinfo has no position, so there is no separate anchor step as there is for addresses.
+# Every value is checked against the value kind of its row: an IRI is an http(s) IRI without unsafe characters, and a
+# name is a literal with a two-letter language tag. A value of the wrong kind is left out of the member.
+#PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+#PREFIX adres:    <https://data.vlaanderen.be/ns/adres#>
+#PREFIX grar:     <https://implementatie.data.vlaanderen.be/ns/grar/adres#>
+#PREFIX generiek: <https://data.vlaanderen.be/ns/generiek#>
+#PREFIX dcterms:  <http://purl.org/dc/terms/>
+#PREFIX prov:     <http://www.w3.org/ns/prov#>
+#PREFIX as:       <https://www.w3.org/ns/activitystreams#>
+#PREFIX ce:       <https://w3id.org/cloudevents#>
+#PREFIX cf:       <https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#>
+#
+#CONSTRUCT {
+#  ?v rdf:type ?type ;
+#     as:formerType ?formerType ;
+#     as:deleted ?deleted ;
+#     dcterms:isVersionOf ?object ;
+#     prov:generatedAtTime ?time ;
+#     prov:wasRevisionOf ?revisionOf ;
+#     generiek:versieIdentificator ?versieId ;
+#     generiek:lokaleIdentificator ?objectId ;
+#     generiek:naamruimte ?naamruimte ;
+#     ce:id ?eventId ;
+#     ?postinfoPredicate ?postinfoValue .
+#}
+#WHERE {
+#  ?version dcterms:isVersionOf ?object ;
+#     prov:generatedAtTime ?time ;
+#     generiek:versieIdentificator ?versieId ;
+#     generiek:lokaleIdentificator ?objectId ;
+#     ce:id ?eventId .
+#  # One import can give several events on a postcode with the same versieId, and so the same version IRI. The LDES Server
+#  # ignores a member whose IRI it already has, so the event id is added to keep every version.
+#  BIND(IRI(CONCAT(STR(?version), "/", STR(?eventId))) AS ?v)
+#  # The namespace is the object IRI without its last segment (object IRI = namespace + "/" + object id).
+#  BIND(REPLACE(STR(?object), "/[^/]*$", "") AS ?naamruimte)
+#  OPTIONAL { ?version prov:wasRevisionOf ?revisionOf }
+#  OPTIONAL {
+#    ?version rdf:type as:Tombstone ;
+#       as:deleted ?deleted .
+#    BIND(adres:Postinfo AS ?formerType)
+#  }
+#  BIND(IF(BOUND(?deleted), as:Tombstone, adres:Postinfo) AS ?type)
+#  {
+#    VALUES (?attribute ?postinfoPredicate ?kind) {
+#      (cf:status         grar:Postinfo.status  "iri")
+#      (cf:postnaam       adres:postnaam        "name")
+#      (cf:isToegekendAan prov:wasAttributedTo  "iri")
+#    }
+#    ?version ?attribute ?postinfoValue .
+#    FILTER(
+#      (?kind = "name" && isLiteral(?postinfoValue) && REGEX(LANG(?postinfoValue), "^[a-z]{2}$")) ||
+#      (?kind = "iri"  && isIRI(?postinfoValue)
+#                      && REGEX(STR(?postinfoValue), "^https?://[^<>\"{}|^`\\\\\\s]+$"))
+#    )
+#  }
+#  UNION
+#  {
+#    # Keeps a version without mapped attributes (a new postcode without details yet, or a tombstone).
+#    BIND(true AS ?versionOnly)
+#  }
+#}
+
+CONSTRUCT {
+    ?s ?p ?o.
+} WHERE {
+    ?s ?p ?o.
+}

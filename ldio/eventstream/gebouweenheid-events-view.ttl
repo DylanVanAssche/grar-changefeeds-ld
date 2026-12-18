@@ -1,8 +1,8 @@
 @prefix tree:   <https://w3id.org/tree#> .
 @prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
-@prefix events: <http://localhost:8080/events/> .
+@prefix gebouweenheid-events: <http://localhost:8080/gebouweenheid-events/> .
 
-events:paged tree:viewDescription [
+gebouweenheid-events:paged tree:viewDescription [
     a tree:fragmentationStrategy ;
     tree:fragmentationStrategy () ;
     tree:pageSize "100"^^xsd:int
