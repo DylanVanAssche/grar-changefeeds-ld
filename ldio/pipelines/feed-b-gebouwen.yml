@@ -6,7 +6,7 @@ description: "GRAR gebouwen change feed to OSLO building versions in an LDES Ser
 input:
   name: Ldio:CloudEventsHttpIn
   config:
-    url: https://api.basisregisters.staging-vlaanderen.be/v3/feeds/wijzigingen/gebouwen?apikey=${GRAR_API_KEY}
+    url: https://api.basisregisters.staging-vlaanderen.be/v3/feeds/wijzigingen/gebouwen
     # The envelope context is set here instead of taken from a Link header: the CloudEvents context PURI on w3id.org
     # is not available (yet), so the feed carries no usable Link header. This file maps `data` as @json.
     envelope-context: /ldio/contexts/envelope.jsonld
@@ -18,6 +18,10 @@ input:
       url: jdbc:postgresql://postgres:5432/ldio
       username: ldio
       password: ldio
+    auth:
+      type: API_KEY
+      api-key-header: x-api-key
+      api-key: ${GRAR_API_KEY}
 transformers:
   - name: Ldio:CloudEventsPayloadParser
     config:
