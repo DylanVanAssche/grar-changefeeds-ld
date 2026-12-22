@@ -27,7 +27,7 @@ transformers:
     config:
       payload-contexts.0.dataschema: https://docs.basisregisters.staging-vlaanderen.be/schemas/feeds/wijzigingen/gemeente/2026-01-21/gemeente.json
       payload-contexts.0.context: /ldio/contexts/gemeente-versions.jsonld
-      payload-contexts.1.dataschema: https://docs.basisregisters.staging-vlaanderen.be/schemas/feeds/wijzigingen/gemeente/2026-01-21/gemeente.json
+      payload-contexts.1.dataschema: https://docs.basisregisters.staging-vlaanderen.be/schemas/feeds/wijzigingen/gemeente/2026-01-21/gemeente-transform.json
       payload-contexts.1.context: /ldio/contexts/gemeente-versions.jsonld
   - name: Ldio:ChangeEventVersionCreator
     config:

@@ -27,7 +27,7 @@ transformers:
     config:
       payload-contexts.0.dataschema: https://docs.basisregisters.staging-vlaanderen.be/schemas/feeds/wijzigingen/perceel/2026-01-21/perceel.json
       payload-contexts.0.context: /ldio/contexts/perceel-versions.jsonld
-      payload-contexts.1.dataschema: https://docs.basisregisters.staging-vlaanderen.be/schemas/feeds/wijzigingen/perceel/2026-01-21/perceel.json
+      payload-contexts.1.dataschema: https://docs.basisregisters.staging-vlaanderen.be/schemas/feeds/wijzigingen/perceel/2026-01-21/perceel-transform.json
       payload-contexts.1.context: /ldio/contexts/perceel-versions.jsonld
   - name: Ldio:ChangeEventVersionCreator
     config:
