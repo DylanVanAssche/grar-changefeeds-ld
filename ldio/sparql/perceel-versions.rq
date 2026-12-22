@@ -1,7 +1,7 @@
 PREFIX rdf:                   <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX perceel:               <https://data.vlaanderen.be/ns/perceel#>
 PREFIX perceel-implementatie: <https://implementatie.data.vlaanderen.be/ns/grar/perceel#>
-PREFIX gebouw-implementatie:  <https://implementatie.data.vlaanderen.be/ns/gebouw#>
+PREFIX gebouw-implementatie:  <https://implementatie.data.vlaanderen.be/ns/grar/gebouw#>
 PREFIX generiek:              <https://data.vlaanderen.be/ns/generiek#>
 PREFIX dcterms:               <http://purl.org/dc/terms/>
 PREFIX prov:                  <http://www.w3.org/ns/prov#>

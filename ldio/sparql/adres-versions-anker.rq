@@ -4,14 +4,14 @@
 # method, the specification and every geometry on one position node; a blank node that is already in the
 # data keeps its identity.
 PREFIX dcterms: <http://purl.org/dc/terms/>
-PREFIX cf:      <https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#>
+PREFIX generiek: <https://data.vlaanderen.be/ns/generiek#>
 PREFIX locn:    <http://www.w3.org/ns/locn#>
 
 CONSTRUCT { ?v <urn:x-grar-changefeeds-ld:positie> [] }
 WHERE {
   ?v dcterms:isVersionOf ?object .
   FILTER EXISTS {
-    VALUES ?attribute { cf:positie.methode cf:positie.specificatie locn:geometry }
+    VALUES ?attribute { generiek:methode generiek:specificatie locn:geometry }
     ?v ?attribute ?value .
   }
 }

@@ -23,7 +23,7 @@
     "naarIds": { "@id": "cf:naarId", "@type": "@id", "@container": "@set" },
     "transformatie": "cf:transformatie",
     "attributen": {
-      "@id": "cf:attributen",
+      "@id": "cf:attribuut",
       "@container": "@set",
       "@context": {
         "naam": "@type",
@@ -55,7 +55,7 @@
           }
         },
         "positie.methode": {
-          "@id": "cf:positie.methode",
+          "@id": "generiek:methode",
           "@context": {
             "oudeWaarde": { "@id": "cf:oudeWaarde", "@type": "@id" },
             "nieuweWaarde": { "@id": "cf:nieuweWaarde", "@type": "@id" },
@@ -63,7 +63,7 @@
           }
         },
         "positie.specificatie": {
-          "@id": "cf:positie.specificatie",
+          "@id": "generiek:specificatie",
           "@context": {
             "oudeWaarde": { "@id": "cf:oudeWaarde", "@type": "@id" },
             "nieuweWaarde": { "@id": "cf:nieuweWaarde", "@type": "@id" },

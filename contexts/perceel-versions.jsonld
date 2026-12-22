@@ -6,7 +6,7 @@
     "cf": "https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
     "perceel-implementatie": "https://implementatie.data.vlaanderen.be/ns/grar/perceel#",
-    "gebouw-implementatie": "https://implementatie.data.vlaanderen.be/ns/gebouw#",
+    "gebouw-implementatie": "https://implementatie.data.vlaanderen.be/ns/grar/gebouw#",
     "nisCodes": { "@id": "cf:nisCodes", "@container": "@set" },
     "invloedOpHuidigeToestand": "cf:invloedOpHuidigeToestand",
     "reden": "cf:reden",
@@ -23,7 +23,7 @@
     "naamruimte": { "@id": "generiek:naamruimte", "@type": "xsd:anyURI" },
     "versieId": "generiek:versieIdentificator",
     "attributen": {
-      "@id": "cf:attributen",
+      "@id": "cf:attribuut",
       "@container": "@set",
       "@context": {
         "naam": "@type",

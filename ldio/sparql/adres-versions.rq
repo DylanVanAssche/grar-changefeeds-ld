@@ -6,7 +6,6 @@ PREFIX dcterms:  <http://purl.org/dc/terms/>
 PREFIX prov:     <http://www.w3.org/ns/prov#>
 PREFIX as:       <https://www.w3.org/ns/activitystreams#>
 PREFIX ce:       <https://w3id.org/cloudevents#>
-PREFIX cf:       <https://implementatie.data.vlaanderen.be/ns/basisregisters/changefeeds#>
 PREFIX xsd:      <http://www.w3.org/2001/XMLSchema#>
 PREFIX sf:       <http://www.opengis.net/ont/sf#>
 PREFIX geo:      <http://www.opengis.net/ont/geosparql#>
@@ -72,12 +71,9 @@ WHERE {
   }
   UNION
   {
-    # Method and specification are still cf: terms in the context, so they are renamed here.
-    VALUES (?attribute ?positionPredicate) {
-      (cf:positie.methode      generiek:methode)
-      (cf:positie.specificatie generiek:specificatie)
-    }
-    ?v ?attribute ?positionValue ;
+    # Method and specification arrive as generiek: terms from the context.
+    VALUES ?positionPredicate { generiek:methode generiek:specificatie }
+    ?v ?positionPredicate ?positionValue ;
        <urn:x-grar-changefeeds-ld:positie> ?pos .
     FILTER(isIRI(?positionValue) && REGEX(STR(?positionValue), "^https?://[^<>\"{}|^`\\\\\\s]+$"))
   }
