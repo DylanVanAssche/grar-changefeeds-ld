@@ -12,7 +12,7 @@
     "reden": "cf:reden",
     "correctieCategorie": "cf:correctieCategorie",
     "corrigeert": {
-      "@id": "cf:corrigeert",
+      "@id": "cf:correctie",
       "@context": { "id": "cf:corrigeertId", "time": "cf:corrigeertTijdstip" }
     },
     "vanId": { "@id": "cf:vanId", "@type": "@id" },
