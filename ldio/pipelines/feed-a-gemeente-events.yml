@@ -1,6 +1,6 @@
 # Feed A for gemeente: CloudEvents pages -> payload RDF -> events -> LDES Server.
 name: feed-a-gemeente-events
-description: "GRAR address change feed events in an LDES Server"
+description: "GRAR gemeenten change feed events in an LDES Server"
 input:
   name: Ldio:CloudEventsHttpIn
   config:

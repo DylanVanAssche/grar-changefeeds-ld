@@ -1,6 +1,6 @@
 # Feed A for postinfo: CloudEvents pages -> payload RDF -> events -> LDES Server.
 name: feed-a-postinfo-events
-description: "GRAR address change feed events in an LDES Server"
+description: "GRAR postinfo change feed events in an LDES Server"
 input:
   name: Ldio:CloudEventsHttpIn
   config:

@@ -27,7 +27,7 @@ transformers:
     config:
       payload-contexts.0.dataschema: https://docs.basisregisters.staging-vlaanderen.be/schemas/feeds/wijzigingen/adres/2026-01-21/adres.json
       payload-contexts.0.context: /ldio/contexts/adres-versions.jsonld
-      payload-contexts.1.dataschema: https://docs.basisregisters.vlaanderen.be/schemas/feeds/wijzigingen/adres/2026-01-21/adres-transform.json
+      payload-contexts.1.dataschema: https://docs.basisregisters.staging-vlaanderen.be/schemas/feeds/wijzigingen/adres/2026-01-21/adres-transform.json
       payload-contexts.1.context: /ldio/contexts/adres-versions.jsonld
   - name: Ldio:ChangeEventVersionCreator
     config:
